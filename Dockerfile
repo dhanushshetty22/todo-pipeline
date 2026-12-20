@@ -1,25 +1,12 @@
-name: Docker Build Pipeline
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+FROM python:3.12-slim
 
-jobs:
-  docker-build:
-    runs-on: ubuntu-latest
+WORKDIR /app
 
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+COPY requirements.txt .
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+RUN pip install --no-cache-dir -r requirements.txt
 
-      - name: Build Docker Image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: false
-          tags: azure-todo-app:latest
+COPY . .
+
+CMD ["python", "todo.py"]
