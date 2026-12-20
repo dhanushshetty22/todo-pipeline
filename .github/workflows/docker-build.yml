@@ -24,4 +24,9 @@ jobs:
         with:
           context: .
           push: false
+          load: true
           tags: azure-todo-app:latest
+
+      - name: Test Docker Container
+        run: |
+          printf '5\n' | docker run --rm -i azure-todo-app:latest
