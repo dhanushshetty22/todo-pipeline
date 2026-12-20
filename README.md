@@ -1,23 +1,26 @@
+## Docker Integration and CI/CD Pipeline
 
-## Automated Testing
+Implemented by Person 4.
 
-This project uses pytest to test the To-Do application.
+### Docker
+- Created a Dockerfile to containerize the Python To-Do application.
+- Configured Python dependencies using requirements.txt.
+- Built the Docker image.
 
-### Test cases
-- Add a task
-- Reject an empty task
-- View tasks
-- Delete a task
-- Handle invalid task deletion
-- Mark a task as completed
-- Prevent repeated completion
-- Handle invalid task completion
+### GitHub Actions
+- Created an automated Docker Build Pipeline.
+- Integrated Docker Buildx.
+- Automated Docker image building on every push and pull request to the main branch.
+- Added Docker container execution testing.
 
-### Run tests locally
+### Pipeline Verification
+- Python automated tests executed successfully.
+- Docker image built successfully.
+- Docker container started and completed testing successfully.
 
-```bash
-python -m pip install -r requirements.txt
-python -m pytest -v
-```
-
-GitHub Actions automatically runs these tests when code is pushed to the main branch or a pull request is created.
+### Technologies Used
+- Python
+- Docker
+- GitHub
+- GitHub Actions
+- Pytest
