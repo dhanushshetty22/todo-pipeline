@@ -1,23 +1,10 @@
-name: Docker Build Pipeline
-
-on:
-push:
-branches: [main]
-
-pull_request:
-branches: [main]
-
-workflow_dispatch:
-
-jobs:
-docker-build:
-runs-on: ubuntu-latest
-
 steps:
   - name: Checkout Repository
     uses: actions/checkout@v4
+
   - name: Set up Docker Buildx
     uses: docker/setup-buildx-action@v3
+
   - name: Build Docker Image
     uses: docker/build-push-action@v6
     with:
@@ -25,9 +12,11 @@ steps:
       push: false
       load: true
       tags: azure-todo-app:latest
+
   - name: Test Docker Container
     run: |
       printf '5\n' | docker run --rm -i azure-todo-app:latest
+
   - name: Verify Docker Hub Secrets
     env:
       DOCKER_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -37,16 +26,20 @@ steps:
         echo "Docker Hub username is missing!"
         exit 1
       fi
+
       if [ -z "$DOCKER_TOKEN" ]; then
         echo "Docker Hub token is missing!"
         exit 1
       fi
+
       echo "Docker Hub secrets are configured."
+
   - name: Login to Docker Hub
     uses: docker/login-action@v3
     with:
       username: ${{ secrets.DOCKERHUB_USERNAME }}
       password: ${{ secrets.DOCKERHUB_TOKEN }}
+
   - name: Push Docker Image
     run: |
       docker tag azure-todo-app:latest akashreddy1/azure-todo-pipeline:latest
