@@ -80,3 +80,9 @@ jobs:
             printf '| Docker Hub login | %s |\n' "$LOGIN_STATUS"
             printf '| Docker Hub publish | %s |\n' "$PUBLISH_STATUS"
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f .github/workflows/docker-build.yml ]; then
+            printf '\n### Workflow YAML\n\n' >> "$GITHUB_STEP_SUMMARY"
+            printf '```yaml\n' >> "$GITHUB_STEP_SUMMARY"
+            cat .github/workflows/docker-build.yml >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
